@@ -31,7 +31,7 @@ $wiki-page-more-vertical-space: true !default;
 
 $blue:                          #169 !default;
 $indigo:                        #4e65e5 !default;
-$purple:                        #614ba6 !default;
+$purple:                        #674897 !default; // Incepto Violett
 $pink:                          #eb5286 !default;
 $red:                           #e5123d !default;
 $orange:                        #fc8c12 !default;
@@ -39,9 +39,15 @@ $yellow:                        #ffc107 !default;
 $green:                         #029934 !default;
 $teal:                          #00b3ad !default;
 
+// Incepto Solutions brand colors (www.incepto-solutions.de)
+$incepto-violet:                #674897 !default;
+$incepto-navy:                  #12182a !default;
+$incepto-anthracite:            #333 !default;
+$incepto-mist:                  #e3e8f1 !default;
+
 $white:                         #fff !default;
 $black:                         #000 !default;
-$gray:                          hsl(color.channel($indigo, 'hue', $space: hsl), 20%, 85%) !default;
+$gray:                          hsl(color.channel($incepto-mist, 'hue', $space: hsl), 25%, 85%) !default;
 
 $shade-map: (
   50:                           87.5%,
@@ -79,13 +85,13 @@ $gray-800:                      shade($gray, 800) !default;
 $gray-900:                      shade($gray, 900) !default;
 $gray-950:                      shade($gray, 950) !default;
 
-$brand-primary:                 #628db6 !default;
+$brand-primary:                 $incepto-violet !default;
 $brand-text:                    $white !default;
 $brand-accent:                  shade($brand-primary, 50) !default;
 
 $brand-info:                    $blue !default;
 $brand-success:                 $green !default;
-$brand-important:               $purple !default;
+$brand-important:               $incepto-violet !default;
 $brand-warning:                 $orange !default;
 $brand-danger:                  $red !default;
 
@@ -100,11 +106,11 @@ $state-danger:                  shade($brand-danger, 100) !default;
 
 $body-bg:                       $white !default;
 $text-color-light:              $gray-750 !default;
-$text-color:                    $gray-800 !default;
-$text-color-dark:               $gray-950 !default;
+$text-color:                    $incepto-anthracite !default;
+$text-color-dark:               $incepto-navy !default;
 
-$link-color:                    $blue !default;
-$link-hover-color:              $red !default;
+$link-color:                    $incepto-violet !default;
+$link-hover-color:              $incepto-navy !default;
 $link-hover-decoration:         underline !default;
 $link-closed-decoration:        line-through !default;
 $link-color-issue-closed:       $gray-750 !default;
@@ -114,7 +120,8 @@ $link-color-user-locked:        $gray-750 !default;
 
 // Typography
 
-$font-family-sans-serif:        system-ui,
+$font-family-sans-serif:        Lato,
+                                system-ui,
                                 /* macOS 10.11-10.12 */ -apple-system,
                                 /* Windows 6+ */ Segoe UI,
                                 /* Android 4+ */ Roboto,
@@ -138,7 +145,7 @@ $font-family-monospace:         /* macOS 10.10+ */ Menlo,
 
 $font-family-base:              $font-family-sans-serif !default;
 $font-weight-normal:            normal !default;
-$font-weight-semi-bold:         500 !default;
+$font-weight-semi-bold:         600 !default;
 $font-weight-bold:              600 !default;
 
 $font-size-base:                14px !default;
@@ -167,7 +174,7 @@ $headings-anchor-color-active:  $gray-600 !default;
 
 // Wiki
 
-$wiki-text:                     $gray-950 !default;
+$wiki-text:                     $incepto-navy !default;
 $wiki-font-size:                16px !default;
 $wiki-line-height:              1.6 !default;
 $wiki-preview-bg:               $body-bg !default;
@@ -209,7 +216,7 @@ $component-bg:                  $gray-50 !default;
 $component-border:              $gray-300 !default;
 
 $component-active-color:        $brand-text !default;
-$component-active-bg:           shade($brand-primary, 600) !default;
+$component-active-bg:           $brand-primary !default;
 $component-active-border:       $component-active-bg !default;
 
 $font-size-list:                .92em !default;
@@ -451,7 +458,7 @@ $changeset-deleted-color:       $red !default;
 
 // Buttons
 
-$btn-font-weight:               normal !default;
+$btn-font-weight:               $font-weight-bold !default;
 $btn-padding-vertical:          3px !default;
 $btn-padding-horizontal:        12px !default;
 $btn-padding-horizontal-small:  8px !default;
@@ -466,7 +473,7 @@ $btn-default-border:            $gray-500 !default;
 $btn-default-icon-color:        $gray-700 !default;
 
 $btn-primary-color:             $white !default;
-$btn-primary-bg:                $blue !default;
+$btn-primary-bg:                $incepto-violet !default;
 $btn-primary-border:            $btn-primary-bg !default;
 
 $btn-success-color:             $white !default;
@@ -555,10 +562,10 @@ $check-list-offset-top:         $input-padding-vertical + 1px;
 
 // Top
 
-$top-menu-bg:                   shade($brand-primary, 700) !default;
-$top-menu-text:                 shade($brand-primary, 100) !default;
-$top-menu-link:                 shade($brand-primary, 100) !default;
-$top-menu-link-hover:           shade($brand-primary, 50) !default;
+$top-menu-bg:                   $incepto-navy !default;
+$top-menu-text:                 $incepto-mist !default;
+$top-menu-link:                 $incepto-mist !default;
+$top-menu-link-hover:           $white !default;
 
 $header-bg:                     $brand-primary !default;
 $header-text:                   $brand-text !default;
@@ -571,7 +578,7 @@ $header-title-line-height:      $line-height-computed * 1.5 !default;
 
 $responsive-header-height:      54px !default;
 
-$flyout-menu-bg:                shade($header-bg, 700) !default;
+$flyout-menu-bg:                $incepto-navy !default;
 $flyout-menu-text:              $white !default;
 $flyout-menu-link:              $white !default;
 $flyout-menu-link-active-bg:    shade($header-bg, 50) !default;
@@ -595,11 +602,11 @@ $logo-position-horizontal:      $header-padding-horizontal !default;
 $logo-position-vertical:        center !default;
 $logo-space:                    $header-padding-vertical !default;
 
-$main-menu-bg:                  $gray-100 !default;
-$main-menu-bg-hover:            $gray-100 !default;
+$main-menu-bg:                  $incepto-mist !default;
+$main-menu-bg-hover:            $incepto-mist !default;
 $main-menu-bg-active:           transparent !default;
-$main-menu-link:                $gray-900 !default;
-$main-menu-link-active:         $black !default;
+$main-menu-link:                $incepto-navy !default;
+$main-menu-link-active:         $incepto-violet !default;
 $main-menu-border:              $gray-400 !default;
 $main-menu-shadow-hover:        $gray-600 !default;
 $main-menu-shadow-width:        3px !default;
@@ -654,8 +661,8 @@ $sidebar-link-hover-bg:         $gray-200 !default;
 $sidebar-link-hover-text:       $gray-900 !default;
 $sidebar-link-active-bg:        $body-bg !default;
 $sidebar-link-active-border:    $gray-400 !default;
-$sidebar-link-active-side:      $red !default;
-$sidebar-link-active-text:      $gray-950 !default;
+$sidebar-link-active-side:      $incepto-violet !default;
+$sidebar-link-active-text:      $incepto-navy !default;
 $sidebar-switch-top-position:   1px !default;
 $sidebar-switch-size:           18px !default;
 $sidebar-switch-bg:             $gray-200 !default;

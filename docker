@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+
+# ---------- Stage: Opale-Theme (Incepto-Fork) bauen ----------
+FROM node:22-alpine AS opale-theme
+
+ARG OPALE_REPO=https://github.com/<dein-user>/opale.git
+ARG OPALE_REF=master
+
+WORKDIR /build
+# ADD mit Git-URL prüft den Commit: neuer Push = neuer Build, kein veralteter Cache
+ADD --keep-git-dir=false ${OPALE_REPO}#${OPALE_REF} .
+
+# --ignore-scripts: überspringt das husky-"prepare" (ohne .git sinnlos)
+RUN npm ci --ignore-scripts \
+ && npx grunt css-theme
+
+
+# ---------- Dein bestehendes Redmine-Image ----------
+FROM redmine:7
+# ... deine bisherigen Schritte (Plugins, Gems usw.) ...
+
+COPY --from=opale-theme --chown=redmine:redmine \
+     /build/stylesheets /usr/src/redmine/themes/opale/stylesheets
+COPY --from=opale-theme --chown=redmine:redmine \
+     /build/webfonts    /usr/src/redmine/themes/opale/webfonts

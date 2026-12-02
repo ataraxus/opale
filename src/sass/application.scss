@@ -12,6 +12,7 @@
 
 // Redmine's core elements
 
+@use "components/fonts";
 @use "components/reboot";
 @use "components/badges";
 @use "components/buttons";
@@ -47,3 +48,8 @@
 
 @use "components/plugins";
 @use "components/plugins-commercial";
+
+
+// Incepto Solutions branding
+
+@use "components/incepto";

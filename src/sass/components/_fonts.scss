@@ -1,0 +1,21 @@
+@use "sass:map";
+
+// Lato – Hausschrift von Incepto Solutions (SIL Open Font License 1.1)
+// Lokal ausgeliefert, damit keine Anfragen an Google Fonts entstehen.
+
+$lato-faces: (
+  (file: "lato-regular",     weight: 400, style: normal),
+  (file: "lato-italic",      weight: 400, style: italic),
+  (file: "lato-bold",        weight: 700, style: normal),
+  (file: "lato-bold-italic", weight: 700, style: italic)
+);
+
+@each $face in $lato-faces {
+  @font-face {
+    font-family: Lato;
+    font-style: map.get($face, style);
+    font-weight: map.get($face, weight);
+    src: url("../webfonts/#{map.get($face, file)}.woff2") format("woff2");
+    font-display: swap;
+  }
+}

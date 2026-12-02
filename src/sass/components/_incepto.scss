@@ -1,0 +1,24 @@
+@use "../variables";
+
+// Incepto Solutions – Feinschliff nach www.incepto-solutions.de
+
+// Projekttitel im Header: Versalien wie die Überschriften der Website
+#header > h1 {
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+// Überschriften im Inhalt in Anthrazit
+#content {
+  h2,
+  h3 {
+    color: variables.$incepto-anthracite;
+  }
+}
+
+// Primäre Aktionen wie die Website-Buttons: Violett, 3px Radius, halbfett
+input[type="submit"],
+.button-positive {
+  border-radius: variables.$border-radius-base;
+  font-weight: variables.$font-weight-bold;
+}
